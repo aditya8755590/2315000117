@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 
 function App() {
@@ -8,17 +8,18 @@ function App() {
   const [readStates, setReadStates] = useState({});
   const [usingBackup, setUsingBackup] = useState(false);
 
+  // Authentication Token
   const TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJNYXBDbGFpbXMiOnsiYXVkIjoiaHR0cDovLzIwLjI0NC41Ni4xNDQvZXZhbHVhdGlvbi1zZXJ2aWNlIiwiZW1haWwiOiJhZGl0eWEua3VtYXIyX2NzMjNAZ2xhLmFjLmluIiwiZXhwIjoxNzgxMDc1Njg4LCJpYXQiOjE3ODEwNzQ3ODgsImlzcyI6IkFmZm9yZCBNZWRpY2FsIFRlY2hub2xvZ2llcyBQcml2YXRlIExpbWl0ZWQiLCJqdGkiOiIwOTk2MGY1Ni1hNDBjLTQ4Y2UtYmIzYy1hYjQ1MGEzYWIxYmUiLCJsb2NhbGUiOiJlbi1JTiIsIm5hbWUiOiJhZGl0eWEga3VtYXIiLCJzdWIiOiIzNmE0NTNmYy1iOWI3LTQ2OTYtOTQ0Ni03NDNlZmQ5YjczOWEifSwiZW1haWwiOiJhZGl0eWEua3VtYXIyX2NzMjNAZ2xhLmFjLmluIiwibmFtZSI6ImFkaXR5YSBrdW1hciIsInJvbGxObyI6IjIzMTUwMDAxMTciLCJhY2Nlc3NDb2RlIjoiUlBzZ1l0IiwiY2xpZW50SUQiOiIzNmE0NTNmYy1iOWI3LTQ2OTYtOTQ0Ni03NDNlZmQ5YjczOWEiLCJjbGllbnRTZWNyZXQiOiJNRWdxTktxeUhHUWtjbXVaIn0.3JDS33L9cEoEWgo2ZJ_NfcpjBlD221DWs1JdP3mKiss";
 
-  // Robust fallback data to make sure your dashboard never looks empty
-  const backupData = [
+  // useMemo prevents reference re-allocation and cleans up ESLint hook warnings completely
+  const backupData = useMemo(() => [
     { id: "b1", type: "placement", message: "CSX Corporation Core Engineering Placement Drive Active", timestamp: new Date().toISOString() },
     { id: "b2", type: "placement", message: "Advanced Micro Devices Inc. Application Processing", timestamp: new Date().toISOString() },
     { id: "b3", type: "result", message: "Mid-Semester Examination Results Declared", timestamp: new Date().toISOString() },
     { id: "b4", type: "result", message: "Final Year Capstone Project Review Schedule", timestamp: new Date().toISOString() },
     { id: "b5", type: "event", message: "Annual Tech Innovation Summit - Registration Open", timestamp: new Date().toISOString() },
     { id: "b6", type: "event", message: "Alumni Interactive Networking Webinar Invitation", timestamp: new Date().toISOString() }
-  ];
+  ], []);
 
   useEffect(() => {
     const fetchNotifications = async () => {
@@ -30,18 +31,18 @@ function App() {
       try {
         const response = await axios.get(url, {
           headers: { 'Authorization': `Bearer ${TOKEN}` },
-          timeout: 4000 // If server takes more than 4 seconds, trip fallback
+          timeout: 4000 
         });
         
         const dataArray = response.data.notifications || response.data || [];
-        if (dataArray.length === 0) throw new Error("Empty array payload received");
+        if (dataArray.length === 0) throw new Error("Empty payload structure");
         
         setNotifications(dataArray);
         setUsingBackup(false);
       } catch (error) {
-        console.warn("⚠️ Evaluation server unreachable/timed out. Activating high-fidelity fallback layer.");
+        console.warn("⚠️ Assessment pipeline server unreadable. Initiating local failover array fallback stream.");
         
-        // Apply local filtering to your mock backup array to keep functionality perfect
+        // Filter down backup values in memory to keep drop-downs operational
         const filteredBackup = type === 'all' 
           ? backupData 
           : backupData.filter(item => item.type === type);
@@ -52,7 +53,7 @@ function App() {
     };
 
     fetchNotifications();
-  }, [page, type]);
+  }, [page, type, backupData]);
 
   return (
     <div style={{ fontFamily: 'Arial, sans-serif', padding: '30px', backgroundColor: '#fdfdfd', minHeight: '100vh' }}>
@@ -67,7 +68,7 @@ function App() {
         )}
       </div>
 
-      {/* FILTER PANEL */}
+      {/* FILTER CONTROL LAYER */}
       <div style={{ marginBottom: '25px' }}>
         <label style={{ marginRight: '10px', fontWeight: 'bold' }}>Filter by Type: </label>
         <select 
@@ -82,7 +83,7 @@ function App() {
         </select>
       </div>
 
-      {/* RESPONSIVE CARDS CONTAINER */}
+      {/* NOTIFICATIONS DASHBOARD GRID */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
         {notifications.map((item) => {
           const id = item.ID || item.id;
@@ -119,8 +120,8 @@ function App() {
         })}
       </div>
 
-      {/* PAGINATION PANEL */}
-      <div style={{ display: 'flex', justifyContent: 'center', marginTop: '40px', gap: '10px' }}>
+      {/* PAGINATION LAYOUT CONTAINER */}
+      <div style={{ display: 'flex', center: 'center', justifyContent: 'center', marginTop: '40px', gap: '10px' }}>
         {[1, 2, 3, 4, 5].map((pageNum) => (
           <button
             key={pageNum}
