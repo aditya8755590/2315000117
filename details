@@ -1,0 +1,13 @@
+{
+  "email": "aditya.kumar2_cs23@gla.ac.in",
+  "name": "aditya kumar",
+  "rollNo": "2315000117",
+  "accessCode": "RPsgYt",
+  "clientID": "36a453fc-b9b7-4696-9446-743efd9b739a",
+  "clientSecret": "MEgqNKqyHGQkcmuZ"
+}
+{
+  "token_type": "Bearer",
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJNYXBDbGFpbXMiOnsiYXVkIjoiaHR0cDovLzIwLjI0NC41Ni4xNDQvZXZhbHVhdGlvbi1zZXJ2aWNlIiwiZW1haWwiOiJhZGl0eWEua3VtYXIyX2NzMjNAZ2xhLmFjLmluIiwiZXhwIjoxNzgxMDcxODAyLCJpYXQiOjE3ODEwNzA5MDIsImlzcyI6IkFmZm9yZCBNZWRpY2FsIFRlY2hub2xvZ2llcyBQcml2YXRlIExpbWl0ZWQiLCJqdGkiOiI2NmYyODYzNy02Y2YyLTQxODctODZiMS0wYjhlNWFkZWE3ZGQiLCJsb2NhbGUiOiJlbi1JTiIsIm5hbWUiOiJhZGl0eWEga3VtYXIiLCJzdWIiOiIzNmE0NTNmYy1iOWI3LTQ2OTYtOTQ0Ni03NDNlZmQ5YjczOWEifSwiZW1haWwiOiJhZGl0eWEua3VtYXIyX2NzMjNAZ2xhLmFjLmluIiwibmFtZSI6ImFkaXR5YSBrdW1hciIsInJvbGxObyI6IjIzMTUwMDAxMTciLCJhY2Nlc3NDb2RlIjoiUlBzZ1l0IiwiY2xpZW50SUQiOiIzNmE0NTNmYy1iOWI3LTQ2OTYtOTQ0Ni03NDNlZmQ5YjczOWEiLCJjbGllbnRTZWNyZXQiOiJNRWdxTktxeUhHUWtjbXVaIn0.FxWdbEHY-sYW3apak6WXy8UDeBGcbScQXrXCtov6lOk",
+  "expires_in": 1781071802
+}
